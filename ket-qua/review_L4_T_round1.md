@@ -44,3 +44,18 @@ All seven guideline rules were used as review criteria: R-LOP-01, R-CHE-01, R-DI
 ## Handoff to Đức (K1)
 
 Continue per-object review of the 149 retained cuboids. Resolve all rows in `ambiguous_L4_T_round1.csv`, inspect occlusion on every object, finish camera-confirmed heading checks (especially possible 180° flips), and document missed-object scan decisions in all six frames. Do not treat the above heuristic cues as errors unless camera/LiDAR confirms them. Re-export from CVAT after K1 edits and run the full QC again.
+
+
+## Day 24 follow-up audit (2026-12-10)
+
+**Status remains NOT READY_FOR_HANDOFF.** This follow-up refreshed the live evidence and frame-wide visualizations. It did not find a geometry or class correction that was safe to apply from the current evidence alone.
+
+- Reconnected to CVAT Task 1 `Day24-L4-2A202603083` / Job 1. At the time of this audit the job was still `new` with no assignee, task status `annotation`, and 149 cuboid Shapes across `s04f00` to `s04f05`. No K1 work was present, so there was no concurrent edit to preserve.
+- Downloaded and verified a fresh Task 1 backup before review. It is in the ignored local folder `local/quang-day24/backups/cvat-task1-final-refinement-20261210/`; ZIP integrity passed and SHA-256 is `a775fba7af06922ae4264d3ef0698ac58b6980629e192ae7ebf975cab4ef6a12`.
+- Exported a new read-only live snapshot to `local/quang-day24/final-review-20261210/r1_L4_live.csv`. Its 149 rows match the tracked `ket-qua/snapshots/r1_L4_T.csv` row-for-row; the file hashes differ only because the live export uses LF and the tracked file uses CRLF. The tracked r0 snapshot was not changed.
+- Re-rendered all six frames from the live snapshot using all seven cameras and the 50 m LiDAR BEV. Every cuboid projects into at least one camera. The private outputs, LiDAR QA, crop sheets, and machine-readable coverage files are under `local/quang-day24/final-review-20261210/` and are ignored by Git.
+- The frame-wide views were visually inspected. This is a partial scene scan, not a completed object-by-object missing-object or false-positive adjudication. The scan log says so for all six frames. In `review_coverage_matrix.csv`, 35 objects with individual LiDAR-flagged crops remain `AMBIGUOUS`; the other 114 remain `NOT_REVIEWED`. All 149 still have occlusion unchecked. `ambiguous_L4_T_round1.csv` retains every one of its 125 cue rows and now records the latest review status and local evidence path.
+- A blue bus is visible in `s04f05` camera 01/03. Camera-projected LiDAR returns include a coherent surface near approximately `(x=19, y=-50) m`, around 53 m from the sensor. It appears outside the 50 m labeling radius on this evidence, so no Bus cuboid was added; verify the bus center before final class/missing-object adjudication.
+- Re-ran the requested code checks: unit tests 17/17 PASS; starter QC on the live snapshot reports 149 cuboids and 48 ground cues; correction cost remains 0.6 (151 prelabels, 149 kept, two deleted, none edited or added). Heuristic cues remain review prompts, not confirmed errors.
+
+This follow-up does not meet the final quality gate: all 125 review-cue rows remain unresolved, the 149 occlusion states are unverified, and the six scene scans are partial. Do not mark READY_FOR_HANDOFF or claim 100% accuracy.
