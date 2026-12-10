@@ -8,7 +8,7 @@
 - Số dòng giữa các vai trò hoặc giai đoạn khác nhau không mặc nhiên so sánh được. Snapshot tác giả và snapshot K1 thể hiện trạng thái kiểm tra khác nhau.
 - `Chi phí hiệu chỉnh` của Quang là chỉ số edit-cost đã ghi nhận cho lượt tác giả L4; không so với vòng khác nếu chưa xác nhận cùng định nghĩa và phạm vi.
 - Không suy ra điểm Gold hay tỷ lệ chất lượng từ cờ heuristic, số cuboid trong snapshot hoặc kết quả kiểm thử phần mềm.
-- Riêng L4, danh sách **117 cue rows** và ma trận **138 coverage rows** là hai tập đo khác nhau. Ma trận coverage có 138 bản ghi theo đối tượng, gồm 28 `AMBIGUOUS` và 110 `NOT_REVIEWED`. Danh sách cue có 117 bản ghi gợi ý cần rà soát. Không cộng hai tập, không giả định chúng ánh xạ 1:1 và không coi chênh lệch số lượng là mâu thuẫn. Chưa có đối chiếu từng bản ghi để khẳng định quan hệ giữa hai tập.
+- Riêng L4, checker continuation ghi **158 cue** trên **116 cuboid**; ma trận coverage continuation có 137 dòng theo đối tượng. Đây là các tập bằng chứng khác nhau; cue heuristic chỉ là đầu mối, không phải lỗi đã xác nhận.
 
 ## Bằng chứng vòng 1 theo thành viên
 
@@ -41,12 +41,11 @@
 
 ### Nguyễn Thanh Quang — tác giả L4; K1 L3; K2 L2; tổng hợp báo cáo
 
-- **Công việc có bằng chứng:** Prelabel L4 `r0_L4.csv` có 151 cuboid; snapshot tác giả đã khóa `r1_L4_T.csv` có 138. Lịch sử CVAT có 14 lần xóa false positive đã được ghi nhận; readback live hiện tại còn 137 cuboid trên đúng sáu frame sau khi s04f00 ID 14 bị xóa. Lượt tiếp tục ngày 10-12-2026 xác thực lại Task 1 / Job 1, tạo backup mới trước rà soát và xuất snapshot readback riêng `ket-qua/snapshots/L4_T_continuation_checkpoint_20261210.csv` (SHA-256 `84A866F56F6E9302855BE769D24305A1A1099D7030C17D4189CF29204F5DBB32`). Snapshot `r1_L4_T.csv` đã khóa không bị ghi đè.
-- **Kết quả rà soát mới:** Đã xem overview camera đa góc và BEV của sáu frame; đối chiếu ma trận cũ với live ID để loại ID 14 đã vắng. Tạo coverage continuation 137 dòng với crop camera, LiDAR top/side/front, số điểm trong hộp, thống kê ground/PCA và cue mới cho từng ID. Chạy lại checker trên live hiện tại ghi 158 cue rows thuộc 116 cuboid; 117 cuboid có cue trong ma trận cũ giảm còn 116 vì ID 14 không còn trong task. Các cue là cảnh báo cần phân xử, không phải lỗi đã xác nhận. Không có chỉnh sửa mới đủ căn cứ trong lượt này nên không thay đổi annotation.
-- **Ca cần phân xử:** s04f03 ID 95/96 được xem lại qua crop camera và BEV/LiDAR; cả hai cùng phủ vùng một xe tối sau lan can, chỉ có 17 và 10 điểm LiDAR, nên chưa xác định chắc một hay hai xe hoặc hộp nào đúng hơn. Giữ nguyên cả hai. Coverage continuation ghi rõ mọi trường hợp chưa phân xử; không đánh dấu PASS. Sáu frame đã được quét ở mức overview, nhưng rà soát bỏ sót vật thể và false positive chưa hoàn tất đến mức bàn giao; 13 candidate model-only đã được đưa vào camera crop theo vị trí dự đoán và đối chiếu mật độ điểm lân cận LiDAR; chưa candidate nào đủ bằng chứng để thêm. pred-18 s04f00 nằm cạnh xe đạp không có người; pred-26 s04f05 gần Pedestrian ID 141 nên cần kiểm tra trùng. Các lead còn lại cũng giữ mở; quét toàn cảnh 50 m chưa hoàn tất. Occlusion và toàn bộ heading/tâm/kích thước/đáy chưa được adjudicate đầy đủ cho từng cuboid.
-- **Trạng thái:** L4 vẫn đang rà soát, chưa sẵn sàng khóa/bàn giao. Snapshot continuation và bảng coverage mới là checkpoint readback; không thay thế snapshot r1 đã khóa. Chi phí hiệu chỉnh lũy kế được ghi trong hồ sơ trước là 4,2; lượt tiếp tục này không thêm/xóa/chỉnh hình học nên chi phí không đổi. Không suy diễn chỉ số chính xác từ cue hoặc số lượng hộp.
-- **Hành động tiếp theo:** Hoàn tất adjudication từng cuboid và 158 cue hiện hành; xác minh occlusion, rà 13 candidate cùng cảnh để tìm missing/false positive; phân xử ID 95/96; chỉ sau đó mới khóa snapshot bàn giao.
-- **Nguồn:** `r0_L4.csv`, `r1_L4_T.csv`; CVAT Task 1 / Job 1 readback; snapshot continuation, coverage và frame-scan continuation cùng dữ liệu camera/LiDAR riêng trong `local/quang-day24/` (không commit dữ liệu ảnh/đám mây điểm).
+- **Công việc có bằng chứng:** Pre-label `r0_L4.csv` có 151 cuboid; snapshot tác giả khóa `r1_L4_T.csv` có 138; CVAT Task 1 / Job 1 readback xác minh có 137 cuboid trên sáu frame sau khi xóa s04f00 ID 14. Readback khớp snapshot đề nghị `L4_T_continuation_checkpoint_20261210.csv` (SHA-256 `84a866f56f6e9302855be769d24305a1a1099d7030c17d4189cf29204f5dbb32`). Tạo backup Task 1 riêng và xác minh ZIP.
+- **Kết quả vòng 1:** 14 hộp bị loại tích lũy, không thêm/sửa hộp; tỷ lệ loại bỏ 9,27% (không phải tỷ lệ cải thiện độ chính xác); edit-cost 4,2. Theo xác nhận trực tiếp, tác giả đã kiểm tra thủ công đủ sáu frame và xác nhận sẵn sàng bàn giao K1.
+- **Trạng thái:** AUTHOR REVIEW COMPLETE — READY FOR K1. Người nhận K1 Nguyễn Cao Ngọc Đức; K2 tiếp theo Trần Thọ Lâm. 158 cue heuristic trên 116 cuboid và 13 candidate model-only được ghi riêng; cue không phải lỗi đã xác nhận, candidate không được thêm khi thiếu bằng chứng. s04f03 ID 95/96 giữ nguyên chờ K1 phân xử.
+- **Phụ thuộc còn mở:** K1/K2, L4 vòng 2, QC5, Gold và báo cáo tổng kết vẫn chưa hoàn tất. Không suy ra độ chính xác hoặc kết quả nghiệm thu từ số lượng hộp.
+- **Nguồn:** `ket-qua/L4_AUTHOR_HANDOFF_REPORT.md`, `r0_L4.csv`, `r1_L4_T.csv`, snapshot continuation và CVAT API readback; backup riêng trong `local/quang-day24/backups/` (không nộp).
 
 ### Đặng Anh Tuyền — QC5 và báo cáo QC
 

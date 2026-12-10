@@ -1,6 +1,6 @@
-# Báo cáo thành viên v1 — BẢN NHÁP / BLOCKED
+# Báo cáo thành viên v1 — cập nhật trạng thái L4 tác giả
 
-> Trạng thái: chưa thể chốt kết quả vòng 2. Tài liệu này ghi lại bằng chứng hiện có tại ngày 10-12-2026; không đại diện cho báo cáo tổng kết đã được nhóm duyệt.
+> Trạng thái: lượt tác giả L4 vòng 1 đã được xác nhận hoàn tất và sẵn sàng bàn giao K1. Vòng 2, QC5, Gold và báo cáo tổng kết vẫn phụ thuộc bằng chứng còn thiếu. Tài liệu này cập nhật theo dữ liệu ngày 10-12-2026; chưa phải báo cáo tổng kết đã được nhóm duyệt.
 
 ## Quy ước đo
 
@@ -8,14 +8,14 @@ Chỉ so sánh cùng định nghĩa, mẫu số và nguồn dữ liệu. Số cu
 
 ## Nguyễn Thanh Quang — L4; K1 L3; K2 L2
 
-### Vòng 1 — bằng chứng hiện có
+### Vòng 1 — xác nhận và bằng chứng bàn giao
 
-- Prelabel `r0_L4.csv`: 151 cuboid trên sáu frame. Snapshot tác giả đã khóa `r1_L4_T.csv`: 138 cuboid. Lịch sử sửa trước đó ghi 14 false positive đã xóa; live CVAT readback ngày 10-12-2026 còn 137 cuboid sau khi xóa s04f00 ID 14.
-- Lượt tiếp tục đã xác minh Task 1 / Job 1 và sáu frame, tạo backup Task 1 trước rà soát, rồi xuất readback riêng 137 cuboid tại `ket-qua/snapshots/L4_T_continuation_checkpoint_20261210.csv` (SHA-256 `84A866F56F6E9302855BE769D24305A1A1099D7030C17D4189CF29204F5DBB32`). Không ghi đè snapshot r1 đã khóa.
-- Đã quét overview đa camera/BEV của sáu frame và đối chiếu lại ID với live. Checker mới tạo 158 cue rows trên 116 cuboid. Tập 117 cuboid có cue trong hồ sơ cũ còn 116 đối tượng hiện hành vì ID 14 đã bị xóa. Các cue được dùng để định hướng xem xét, không được tính thành lỗi xác nhận.
-- Coverage continuation có một dòng cho mỗi cuboid hiện hành, kèm nhãn CVAT, crop/overview camera, LiDAR top/side/front và chẩn đoán point support/ground/PCA. Đây là screening có ghi bằng chứng, chưa phải adjudication hoàn chỉnh; không có đối tượng nào được đánh dấu PASS. Không có chỉnh sửa mới đạt ngưỡng bằng chứng trong lượt này; annotation live không đổi.
-- s04f03 ID 95/96 vẫn mơ hồ: camera thấy vùng một xe tối sau lan can, LiDAR có 17/10 điểm và các return chồng lấn. Giữ nguyên hai hộp vì chưa đủ căn cứ xác định duplicate hoặc geometry đúng. Sáu frame được quét ở mức overview, nhưng 13 candidate model-only lịch sử đã được camera-screen và đo mật độ điểm lân cận LiDAR; chưa candidate nào được xác nhận để thêm. pred-18 s04f00 là xe đạp không có người nhìn thấy; pred-26 s04f05 có thể trùng Pedestrian ID141. Quét missing/false-positive toàn cảnh 50 m, occlusion và adjudication đầy đủ class/center/yaw/dimensions/bottom vẫn còn mở.
-- Chi phí hiệu chỉnh lũy kế trong hồ sơ trước là 4,2; không đổi trong lượt tiếp tục này. Không có số đo vòng 2 hoặc chỉ số chất lượng mới để báo cáo. L4 chưa sẵn sàng khóa hoặc bàn giao.
+- Pre-label `r0_L4.csv`: 151 cuboid trên sáu frame. Snapshot tác giả khóa `r1_L4_T.csv`: 138 cuboid. Readback CVAT hiện tại: 137 cuboid sau khi xóa s04f00 ID 14; snapshot 138 vẫn được giữ nguyên, không ghi đè.
+- API readback xác minh Task 1 / Job 1, đủ sáu frame và khớp byte với snapshot đề nghị `L4_T_continuation_checkpoint_20261210.csv` (137 cuboid; SHA-256 `84a866f56f6e9302855be769d24305a1a1099d7030c17d4189cf29204f5dbb32`). Backup Task 1 mới được lưu riêng và ZIP integrity đạt.
+- So sánh trực tiếp snapshot: 14 hộp bị xóa tích lũy, 0 thêm, 0 sửa; tỷ lệ loại bỏ 9,27% (không phải tỷ lệ cải thiện độ chính xác); edit-cost lũy kế 4,2. Có bảng theo frame/class trong `ket-qua/L4_AUTHOR_HANDOFF_REPORT.md`.
+- Tác giả Nguyễn Thanh Quang xác nhận đã kiểm tra thủ công annotation trên CVAT đủ sáu frame và xác nhận đủ điều kiện chuyển K1. Trạng thái phần tác giả: **AUTHOR REVIEW COMPLETE — READY FOR K1**.
+- Checker ghi 158 cue trên 116 cuboid; rà soát 13 candidate model-only nhưng chưa candidate nào đủ bằng chứng để thêm. Đây không phải số lỗi đã xác nhận. s04f03 ID 95/96 được giữ nguyên vì chưa đủ bằng chứng kết luận duplicate/hình học; K1 lưu ý phân xử riêng.
+- Chi tiết, công việc công cụ/người dùng, backup và kết quả theo từng frame/class nằm trong `ket-qua/L4_AUTHOR_HANDOFF_REPORT.md`. Không suy ra precision/recall hoặc Gold từ cue và số hộp.
 
 ### Vòng 2 và chỉ số cải thiện
 
