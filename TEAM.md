@@ -13,7 +13,59 @@
 | 2A202603213 | Lê Trung Tá | Tác giả L3, script kiểm lỗi |
 | 2A202603083 | Nguyễn Thanh Quang | Tác giả L4, tổng hợp báo cáo; slide làm sau |
 
-Phân công đề xuất: 4 người đánh nhãn, mỗi người 6 frame, tổng 24 frame khác nhau do Coach giao. Tuyền làm QC riêng, không có phần tác giả L5. Cách tách người QC khỏi lịch tác giả cần được Coach thống nhất vì lịch chuẩn của bài gắn mỗi thành viên với một phần 6 frame.
+Phân công: 4 người đánh nhãn, mỗi người 6 frame, tổng 24 frame khác nhau từ `Data-VF/` đang có trong repo. Tuyền làm QC riêng, không có phần tác giả L5. Cách tách người QC khỏi lịch tác giả cần được Coach thống nhất vì lịch chuẩn của bài gắn mỗi thành viên với một phần 6 frame.
+
+## Frame cụ thể của từng người — không trùng phần tác giả
+
+Danh sách dưới được chọn từ dữ liệu local theo yêu cầu chia việc, **không phải danh sách Coach đã xác nhận**. Nếu Coach cấp danh sách bắt buộc hoặc frame bẫy riêng, Lâm cập nhật đồng thời bảng này, file frame và hai lịch trước khi làm; không tự coi các frame dưới là frame bẫy.
+
+| Phần | Người đánh nhãn | Thư mục dữ liệu | Đúng 6 mã frame cần làm |
+| --- | --- | --- | --- |
+| L1 | Nguyễn Cao Ngọc Đức | `Data-VF/sequence_01/` | `s01f00`, `s01f01`, `s01f02`, `s01f03`, `s01f04`, `s01f05` |
+| L2 | Trần Thọ Lâm | `Data-VF/sequence_02/` | `s02f00`, `s02f01`, `s02f02`, `s02f03`, `s02f04`, `s02f05` |
+| L3 | Lê Trung Tá | `Data-VF/sequence_03/` | `s03f00`, `s03f01`, `s03f02`, `s03f03`, `s03f04`, `s03f05` |
+| L4 | Nguyễn Thanh Quang | `Data-VF/sequence_04/` | `s04f00`, `s04f01`, `s04f02`, `s04f03`, `s04f04`, `s04f05` |
+
+**Quy tắc mã frame:** theo `scripts/checks_starter.py`, `s01f00` là tệp BIN ở vị trí 0 khi sắp tên tăng dần trong `sequence_01/lidar/`; số frame bắt đầu từ **00**. Không lấy thứ tự hiển thị tùy ý trong Explorer và không dùng số frame CVAT thay mã này nếu chưa đối chiếu.
+
+### Đối chiếu mã frame với tệp dữ liệu gốc
+
+Đường dẫn BIN là `Data-VF/<sequence>/lidar/<tên tệp>` theo bảng dưới. Ảnh camera nằm ở `Data-VF/<sequence>/cameras/<camera>/<timestamp>.*`, cùng timestamp với tên BIN. Đã kiểm tra 24 BIN tồn tại và mỗi frame có 7 ảnh cùng timestamp trong các thư mục `cam01`, `cam03`, `cam05`, `cam06`, `cam07`, `cam08`, `cam09`.
+
+| Người / phần | Mã frame | Sequence | Tệp BIN |
+| --- | --- | --- | --- |
+| Đức / L1 | `s01f00` | `sequence_01` | `1616442581800.bin` |
+| Đức / L1 | `s01f01` | `sequence_01` | `1616442582799.bin` |
+| Đức / L1 | `s01f02` | `sequence_01` | `1616442583800.bin` |
+| Đức / L1 | `s01f03` | `sequence_01` | `1616442584800.bin` |
+| Đức / L1 | `s01f04` | `sequence_01` | `1616442585800.bin` |
+| Đức / L1 | `s01f05` | `sequence_01` | `1616442586799.bin` |
+| Lâm / L2 | `s02f00` | `sequence_02` | `1616618393500.bin` |
+| Lâm / L2 | `s02f01` | `sequence_02` | `1616618394500.bin` |
+| Lâm / L2 | `s02f02` | `sequence_02` | `1616618395501.bin` |
+| Lâm / L2 | `s02f03` | `sequence_02` | `1616618396500.bin` |
+| Lâm / L2 | `s02f04` | `sequence_02` | `1616618397499.bin` |
+| Lâm / L2 | `s02f05` | `sequence_02` | `1616618398500.bin` |
+| Tá / L3 | `s03f00` | `sequence_03` | `1616618310000.bin` |
+| Tá / L3 | `s03f01` | `sequence_03` | `1616618310999.bin` |
+| Tá / L3 | `s03f02` | `sequence_03` | `1616618312000.bin` |
+| Tá / L3 | `s03f03` | `sequence_03` | `1616618313000.bin` |
+| Tá / L3 | `s03f04` | `sequence_03` | `1616618313999.bin` |
+| Tá / L3 | `s03f05` | `sequence_03` | `1616618327499.bin` |
+| Quang / L4 | `s04f00` | `sequence_04` | `1616617910499.bin` |
+| Quang / L4 | `s04f01` | `sequence_04` | `1616617911499.bin` |
+| Quang / L4 | `s04f02` | `sequence_04` | `1616617912500.bin` |
+| Quang / L4 | `s04f03` | `sequence_04` | `1616617913500.bin` |
+| Quang / L4 | `s04f04` | `sequence_04` | `1616617914999.bin` |
+| Quang / L4 | `s04f05` | `sequence_04` | `1616617916000.bin` |
+
+### Tránh sửa đè dữ liệu
+
+- Mỗi tác giả tạo/dùng task riêng cho L1, L2, L3 hoặc L4, chỉ nạp đúng 6 frame của mình; không nạp toàn bộ sequence 60 frame. Ghi task/job ID vào `session.md`.
+- Các frame từ `f06` trở đi trong sequence 01–04 và toàn bộ `sequence_05` chưa được giao trong phương án này; không tự làm thêm hoặc đổi frame mà chưa cập nhật lịch.
+- K1/K2 kiểm đúng task của tác giả theo lịch, lần lượt từng người; không tạo bản nhãn song song rồi ghi đè lên task chính. Lưu và xuất snapshot trước mỗi lần bàn giao.
+- Chỉ Lâm sửa các file lịch và audit tổng hợp; từng người kiểm gửi dòng audit cho Lâm để nhập. Mỗi người sửa các báo cáo thuộc trách nhiệm của mình, Tuyền sửa hồ sơ QC.
+- Tuyền không gán nhãn thêm 6 frame riêng; kiểm mẫu trên bộ cuối của L1–L4. Dữ liệu BIN/camera giữ local, không đưa vào fork.
 
 ## Lịch kiểm chéo
 
@@ -61,7 +113,7 @@ Các phần việc có thể chạy song song; trong cùng một phần, K1 ch�
 
 **Phụ trách chính:** tác giả L2, quản lý lịch và hồ sơ snapshot/audit.
 
-- [ ] Nhận danh sách 24 frame từ Coach, lưu đúng thứ tự vào `local/frames.txt`; không tự chọn hoặc bịa mã frame. Tạo `schedule.csv`, `schedule_r2.csv` bằng lệnh ở cuối file, ghi SHA256 và bảng phần việc/task/job vào `session.md`.
+- [ ] Dùng đúng 24 frame trong bảng phân chia ở trên, lưu theo thứ tự L1 → L2 → L3 → L4 vào `local/frames.txt`. Nếu Coach cấp danh sách khác, cập nhật toàn bộ phân chia trước khi làm. Tạo `schedule.csv`, `schedule_r2.csv` bằng lệnh ở cuối file, ghi SHA256 và bảng phần việc/task/job vào `session.md`.
 - [ ] Gửi từng người 6 frame của họ và lịch kiểm. Nhận mẫu audit từ `templates/audit_log_r1.csv`, `templates/audit_log_r2.csv`; dùng họ tên đầy đủ nhất quán với lịch, thống nhất cách ghi ID, mức lỗi, bằng chứng.
 - [ ] Kiểm task/pre-label L2 và xuất `snapshots/r0_L2.csv`.
 - [ ] Vòng 1 — tác giả: làm L2, xuất `r1_L2_T.csv` rồi giao Tá.
@@ -203,7 +255,7 @@ python -m labkit --checkpoint submit
 
 ## Tạo lịch khi đã nhận đủ frame
 
-Lưu đúng thứ tự Coach giao vào `local/frames.txt`: 6 frame đầu L1, tiếp theo L2, L3, L4. Chạy từ gốc repo:
+Lưu đúng 24 mã ở bảng phân chia vào `local/frames.txt`, mỗi dòng một mã: `s01f00` đến `s01f05`, tiếp theo `s02f00` đến `s02f05`, `s03f00` đến `s03f05`, cuối cùng `s04f00` đến `s04f05`. Khi làm từ repo Day 14, mỗi người dùng file `frames_L1.txt`, `frames_L2.txt`, `frames_L3.txt` hoặc `frames_L4.txt` chỉ chứa đúng 6 mã của mình cho cả tạo task và chạy pre-label. Chạy từ gốc repo Day 24:
 
 ```sh
 python scripts/session.py local/frames.txt "Nguyễn Cao Ngọc Đức" "Trần Thọ Lâm" "Lê Trung Tá" "Nguyễn Thanh Quang" --out ket-qua/schedule.csv
