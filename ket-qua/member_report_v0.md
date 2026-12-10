@@ -1,61 +1,62 @@
-# Member report v0 — draft from available round-one evidence
+# Báo cáo thành viên v0 — số liệu vòng 1 hiện có
 
-**Status:** Evidence-indexed v0 for the pre-round-two baseline (2026-12-10). Missing member measurements and unconfirmed personal targets are called out explicitly; do not treat them as adjudicated quality scores or member-approved targets.
+**Trạng thái:** Bản v0 trước vòng 2, tổng hợp theo bằng chứng đang có (2026-12-10). Số đo cá nhân còn thiếu và mục tiêu chưa được xác nhận được ghi rõ; đây không phải điểm chất lượng đã thẩm định hoặc mục tiêu đã được thành viên chốt.
 
-## Measurement rules
+## Quy ước đo
 
-- `Cuboids` means data rows in the named snapshot, excluding the CSV header. It measures snapshot size, not accuracy.
-- Counts from different roles or stages are not directly comparable. An author snapshot and a K1 snapshot describe different review states.
-- `Correction cost` for Quang is the recorded edit-cost metric from the L4 author pass; do not compare it to another round unless its definition and scope match.
-- No Gold score or quality rate is inferred from heuristic flags, snapshots, or unit tests.
+- `Số cuboid` là số dòng dữ liệu trong snapshot nêu tên, không tính dòng tiêu đề. Chỉ số này đo quy mô snapshot, không đo độ chính xác.
+- Số dòng giữa các vai trò hoặc giai đoạn khác nhau không mặc nhiên so sánh được. Snapshot tác giả và snapshot K1 thể hiện trạng thái kiểm tra khác nhau.
+- `Chi phí hiệu chỉnh` của Quang là chỉ số edit-cost đã ghi nhận cho lượt tác giả L4; không so với vòng khác nếu chưa xác nhận cùng định nghĩa và phạm vi.
+- Không suy ra điểm Gold hay tỷ lệ chất lượng từ cờ heuristic, số cuboid trong snapshot hoặc kết quả kiểm thử phần mềm.
+- Riêng L4, danh sách **117 cue rows** và ma trận **138 coverage rows** là hai tập đo khác nhau. Ma trận coverage có 138 bản ghi theo đối tượng, gồm 28 `AMBIGUOUS` và 110 `NOT_REVIEWED`. Danh sách cue có 117 bản ghi gợi ý cần rà soát. Không cộng hai tập, không giả định chúng ánh xạ 1:1 và không coi chênh lệch số lượng là mâu thuẫn. Chưa có đối chiếu từng bản ghi để khẳng định quan hệ giữa hai tập.
 
-## Round-one evidence by member
+## Bằng chứng vòng 1 theo thành viên
 
-### Nguyễn Cao Ngọc Đức — L1 author; L4 K1; L3 K2
+### Nguyễn Cao Ngọc Đức — tác giả L1; K1 L4; K2 L3
 
-- **Work evidenced:** L1 author snapshot `r1_L1_T.csv` (123 cuboids, six frames) and L1 K1 snapshot `r1_L1_K1.csv` (121 cuboids, six frames) are on `origin/main`. The remote history includes L1 author handoff PR #3 and a later K1 commit. The latest available official snapshot set has no `r1_L4_K1.csv` or `r1_L3_K2.csv`.
-- **Round-one figures:** L1 author output 123; L1 K1 output 121. These counts are separate outputs, not a paired error metric. Audit rows and confirmed error counts were not present in the inspected main snapshot set.
-- **Evidence-based weakness:** L4 K1 and L3 K2 outputs/audits are not available in the current repository snapshot. This is a handoff-evidence gap; it does not establish that no review occurred.
-- **Improvement action:** attach the missing official K1/K2 exports and per-error audit evidence before round 2; record one comparable error rate from an agreed audit denominator.
-- **Proposed round-two target (unconfirmed):** no numeric quality target can be calculated until the round-one audit counts and denominator are supplied.
-- **Sources:** `ket-qua/snapshots/r1_L1_T.csv`, `ket-qua/snapshots/r1_L1_K1.csv`; origin/main commits `11acfd7`, `2c7c3a4`; PR #3.
+- **Công việc có bằng chứng:** Snapshot tác giả L1 `r1_L1_T.csv` có 123 cuboid trên sáu frame; snapshot K1 L1 `r1_L1_K1.csv` có 121 cuboid trên sáu frame. Cả hai có trên `origin/main`. Lịch sử GitHub có PR bàn giao tác giả L1 #3 và commit K1 sau đó. Bộ snapshot chính thức hiện có chưa thấy `r1_L4_K1.csv` hoặc `r1_L3_K2.csv`.
+- **Số liệu vòng 1:** đầu ra tác giả L1 là 123; đầu ra K1 L1 là 121. Đây là số đếm của hai đầu ra riêng biệt, không phải thước đo lỗi ghép cặp. Trong bộ snapshot chính đang kiểm tra chưa có dòng audit và số lỗi đã xác nhận.
+- **Điểm cần cải thiện theo bằng chứng:** thiếu đầu ra/audit bàn giao K1 L4 và K2 L3 trong repo hiện tại. Đây là khoảng trống bằng chứng bàn giao, không chứng minh rằng lượt kiểm chưa diễn ra.
+- **Hành động cải thiện:** bổ sung các tệp xuất K1/K2 và audit từng lỗi; thống nhất mẫu số audit trước khi báo cáo một tỷ lệ lỗi có thể so sánh.
+- **Mục tiêu vòng 2:** chưa có mục tiêu số được thành viên xác nhận.
+- **Nguồn:** `ket-qua/snapshots/r1_L1_T.csv`, `ket-qua/snapshots/r1_L1_K1.csv`; các commit `11acfd7`, `2c7c3a4` trên `origin/main`; PR #3.
 
-### Trần Thọ Lâm — L2 author; L1 K1; L4 K2; evidence/snapshot coordinator
+### Trần Thọ Lâm — tác giả L2; K1 L1; K2 L4; điều phối bằng chứng/snapshot
 
-- **Work evidenced:** `r1_L2_T.csv` is on `origin/main` (27 cuboids, six frames). No L2 K1/K2 or L4 K2 export is present in the latest main snapshot set. L1 K1 is present, but its author is not established by the snapshot itself.
-- **Round-one figures:** L2 author output 27 cuboids. No comparable error count or audit denominator was available.
-- **Evidence-based weakness:** the official snapshot/audit package is incomplete in the current repository view, so the cross-review chain and coordination completion cannot be scored from the available files.
-- **Improvement action:** publish the assigned cross-review exports and audits, then reconcile schedule, session, and audit records against the actual frame/job handoffs.
-- **Proposed round-two target (unconfirmed):** set a numeric target after the round-one audit is supplied; do not infer error rate from cuboid count.
-- **Sources:** `ket-qua/snapshots/r1_L2_T.csv` and the current `origin/main` tree at `f989a1c`.
+- **Công việc có bằng chứng:** `r1_L2_T.csv` có trên `origin/main` với 27 cuboid, sáu frame. Bộ snapshot chính hiện chưa có K1/K2 L2 hoặc K2 L4. Có snapshot K1 L1, nhưng bản thân snapshot không xác định người thực hiện.
+- **Số liệu vòng 1:** đầu ra tác giả L2 có 27 cuboid. Chưa có số lỗi hoặc mẫu số audit tương thích để so sánh.
+- **Điểm cần cải thiện theo bằng chứng:** gói snapshot/audit chính thức trong repo chưa đầy đủ, nên chưa thể đánh giá đầy đủ chuỗi kiểm chéo và mức hoàn tất điều phối từ các tệp hiện có.
+- **Hành động cải thiện:** đưa các snapshot kiểm chéo và audit được giao lên repo; đối chiếu lịch, session và audit với frame/task/job bàn giao thực tế.
+- **Mục tiêu vòng 2:** chưa có mục tiêu số được thành viên xác nhận; không suy ra tỷ lệ lỗi từ số cuboid.
+- **Nguồn:** `ket-qua/snapshots/r1_L2_T.csv`; cây `origin/main` tại `f989a1c`.
 
-### Lê Trung Tá — L3 author; L2 K1; L1 K2; script evaluation
+### Lê Trung Tá — tác giả L3; K1 L2; K2 L1; đánh giá script
 
-- **Work evidenced:** `r1_L3_T.csv` is on `origin/main` (43 cuboids across `s03f00`–`s03f05`). The assigned L2 K1, L1 K2, and script-evaluation outputs were not present in the inspected main snapshot set. Quang's private offline screen recorded 18 E3/R_SIZE heuristic cues across the 43 boxes; they are review prompts, not confirmed errors and not a Tá audit result.
-- **Round-one figures:** L3 author output 43 cuboids; offline heuristic count 18/43 (41.9%), explicitly not an error rate. No precision/recall result with numerator and denominator was available in the official repo files inspected.
-- **Evidence-based weakness:** the current GitHub snapshot set lacks the assigned K1/K2 and script-evaluation artifacts needed to establish the full review chain.
-- **Improvement action:** publish the assigned exports/audits and script evaluation with verified true-positive/false-positive counts and denominators; do not tune rules from unadjudicated flags.
-- **Proposed round-two target (unconfirmed):** choose a comparable audited error measure after the missing baseline is provided.
-- **Sources:** `ket-qua/snapshots/r1_L3_T.csv`; local offline review `local/quang-day24/L3_K1_offline_review.md` (private, not submitted).
+- **Công việc có bằng chứng:** `r1_L3_T.csv` có trên `origin/main`, gồm 43 cuboid trên `s03f00`–`s03f05`. Các đầu ra K1 L2, K2 L1 và đánh giá script được giao chưa thấy trong bộ snapshot chính đang kiểm tra. Rà soát offline riêng của Quang ghi nhận 18 cue heuristic E3/R_SIZE trên 43 hộp; đây là gợi ý rà soát, không phải lỗi đã xác nhận hoặc kết quả audit của Tá.
+- **Số liệu vòng 1:** đầu ra tác giả L3 có 43 cuboid; cue heuristic offline là 18/43 (41,9%), không phải tỷ lệ lỗi. Chưa có kết quả precision/recall kèm tử số và mẫu số trong các tệp repo chính được kiểm tra.
+- **Điểm cần cải thiện theo bằng chứng:** thiếu đầu ra K1/K2 và đánh giá script được giao trong bộ tệp GitHub hiện có, nên chưa xác lập được chuỗi kiểm chéo đầy đủ.
+- **Hành động cải thiện:** bổ sung snapshot/audit được giao và đánh giá script với số dương tính thật/giả đã xác minh cùng mẫu số; không tinh chỉnh luật từ các cờ chưa được phân xử.
+- **Mục tiêu vòng 2:** chưa có mục tiêu số được thành viên xác nhận; cần chốt thước đo audit so sánh được sau khi bổ sung baseline.
+- **Nguồn:** `ket-qua/snapshots/r1_L3_T.csv`; bản rà soát offline riêng `local/quang-day24/L3_K1_offline_review.md` (không nộp).
 
-### Nguyễn Thanh Quang — L4 author; L3 K1; L2 K2; report lead
+### Nguyễn Thanh Quang — tác giả L4; K1 L3; K2 L2; tổng hợp báo cáo
 
-- **Work evidenced:** L4 prelabels `r0_L4.csv` contain 151 cuboids. Current author snapshot `r1_L4_T.csv` contains 138 across six frames; 13 evidence-backed false positives were deleted. Recorded correction cost is 3.9. No retained-box geometry edit or addition is recorded. L3 K1 offline screening covered all 43 boxes and six frame overviews; no error was confirmed and no official K1 snapshot/audit was fabricated because Tá's CVAT task/job access was unavailable.
-- **Round-one figures:** 151 prelabels → 138 current author cuboids; 13 confirmed false positives removed; correction cost 3.9. The correction cost is not used as a cross-round improvement measure because a matching baseline is not established.
-- **Review limits:** L4 coverage matrix has 28 `AMBIGUOUS` and 110 `NOT_REVIEWED` rows out of 138; occlusion remains unverified for all 138. The six frame scan records coverage as partial and requires human adjudication. Inconsistency to resolve: PR #2 prose says “117 cue rows” while its parenthetical `28 + 110` sums to 138 and the matrix has 138 rows. L4 is not ready for handoff; CVAT Job 1 was recorded `new` and unassigned in its latest live readback.
-- **Improvement action:** finish per-object and scene-level review on the official task, verify all occlusion values, record evidence for each correction/acceptance, then hand off the exported snapshot and audit.
-- **Proposed round-two target (unconfirmed):** reduce `NOT_REVIEWED` boxes from 110/138 to 0/138 before handoff, and review occlusion for all 138/138. This is a proposed process-completion target, not a claim about round-two accuracy.
-- **Sources:** `r0_L4.csv`, `r1_L4_T.csv`; merged PR #2 and its handoff notes; private `local/quang-day24/final-review-20261210/review_coverage_matrix.csv`, `frame_scan_coverage.csv`, and `TASK_STATUS.md`.
+- **Công việc có bằng chứng:** prelabel L4 `r0_L4.csv` có 151 cuboid. Snapshot tác giả hiện tại `r1_L4_T.csv` có 138 cuboid trên sáu frame; đã xóa 13 false positive có bằng chứng. Chi phí hiệu chỉnh ghi nhận là 3,9. Không ghi nhận chỉnh hình học hộp còn giữ hoặc thêm hộp. Rà soát offline L3 K1 bao phủ 43 hộp và ảnh tổng quan sáu frame; chưa xác nhận lỗi nào và không tạo snapshot/audit K1 chính thức vì chưa có quyền truy cập task/job CVAT của Tá.
+- **Số liệu vòng 1:** 151 prelabel → 138 cuboid trong snapshot tác giả hiện tại; xóa 13 false positive đã xác nhận; chi phí hiệu chỉnh 3,9. Không dùng chi phí hiệu chỉnh làm thước đo cải thiện giữa vòng vì chưa có baseline cùng định nghĩa.
+- **Giới hạn rà soát L4:** ma trận coverage có 28 `AMBIGUOUS` và 110 `NOT_REVIEWED` trên 138 bản ghi đối tượng; tình trạng occlusion chưa được xác minh cho cả 138 hộp. Danh sách 117 cue rows là tập gợi ý rà soát riêng, không phải tổng của 28 và 110. Nhật ký quét sáu frame ghi độ phủ một phần và còn cần người phân xử. Báo cáo lần trước ghi CVAT Task 1 / Job 1 ở trạng thái chưa giao (`new`, không có người nhận); hiện dịch vụ CVAT tại `localhost:8080` không phản hồi nên chưa thể xác minh trạng thái trực tiếp hoặc hoàn tất bàn giao.
+- **Hành động cải thiện:** rà từng đối tượng bằng camera và LiDAR trong task chính thức; phân xử từng cue, kiểm tra occlusion từng hộp, lưu bằng chứng cho quyết định sửa/giữ rồi mới xuất snapshot và audit bàn giao.
+- **Đề xuất mục tiêu định lượng vòng 2 — chờ Quang xác nhận trước khi áp dụng:** (1) rà và ghi kết quả cho 138/138 bản ghi đối tượng trong ma trận coverage; (2) phân xử và ghi disposition cho 117/117 cue rows; (3) kiểm tra occlusion cho 138/138 hộp. Đây là mục tiêu độ bao phủ quy trình, không phải cam kết độ chính xác. Chưa đề xuất tỷ lệ lỗi mục tiêu vì chưa có baseline audit đã phân xử.
+- **Nguồn:** `r0_L4.csv`, `r1_L4_T.csv`; PR #2 và ghi chú bàn giao; bằng chứng riêng trong `local/quang-day24/final-review-20261210/review_coverage_matrix.csv`, `frame_scan_coverage.csv`, `TASK_STATUS.md` và các crop camera (không nộp).
 
-### Đặng Anh Tuyền — QC5 and QC report
+### Đặng Anh Tuyền — QC5 và báo cáo QC
 
-- **Work evidenced:** team assignment is QC5 and QC reporting. PR #4 is open and is cleanup of unused support artifacts; its description records 20/20 unit tests and `git diff --check` passing. No QC5 sample ledger, frame-scan result, decision, Gold comparison, or confirmed QC defect count was present in the inspected latest main tree.
-- **Round-one figures:** QC5 counts and defect rates are unavailable. Test pass count (20/20) is a software check, not an annotation-quality measure.
-- **Evidence-based weakness:** no QC evidence was available to assess sample coverage or annotation quality.
-- **Improvement action:** publish the assigned QC5 sampling/scan records and evidence-based decisions against the locked round-two snapshots.
-- **Proposed round-two target (unconfirmed):** agree the QC5 sample quota and reporting denominator from the team's plan, then report completion and confirmed defects with counts.
-- **Sources:** `TEAM.md`, open PR #4; current `origin/main` tree at `f989a1c`.
+- **Công việc có bằng chứng:** phân công nhóm là QC5 và báo cáo QC. PR #4 hiện bao gồm dọn các tệp hỗ trợ không dùng và `ket-qua/member_report_v0.md`; phần mô tả PR trước đây còn ghi chỉ có cleanup. Nội dung PR ghi nhận 20/20 unit test và `git diff --check` đạt trước khi bổ sung báo cáo. Trong cây `origin/main` đang kiểm tra chưa có sổ mẫu QC5, kết quả quét frame, quyết định, so sánh Gold hoặc số lỗi QC đã xác nhận.
+- **Số liệu vòng 1:** chưa có số lượng hoặc tỷ lệ lỗi QC5. Kết quả 20/20 là kiểm tra phần mềm, không phải chỉ số chất lượng nhãn.
+- **Điểm cần cải thiện theo bằng chứng:** chưa có bằng chứng QC để đánh giá độ phủ mẫu hoặc chất lượng nhãn.
+- **Hành động cải thiện:** công bố hồ sơ lấy mẫu/quét QC5 được giao và các quyết định dựa trên bằng chứng đối với snapshot vòng 2 đã khóa.
+- **Mục tiêu vòng 2:** chưa có mục tiêu số được thành viên xác nhận; cần báo cáo quota, mẫu số và lỗi đã xác nhận theo kế hoạch nhóm.
+- **Nguồn:** `TEAM.md`, PR #4; cây `origin/main` tại `f989a1c`.
 
-## Readiness
+## Mức độ sẵn sàng
 
-This v0 records the available pre-round-two baseline and names the missing evidence; it does not certify all assigned work as complete. It is not a complete measurement baseline. The missing handoff snapshots/audits, member-confirmed targets, round-two guideline/change approvals, and QC plan must be resolved before locking targets or claiming rubric progress. No Gold result, round-two result, precision/recall value, or member quality score is invented here.
+Bản v0 ghi lại baseline trước vòng 2 hiện có và chỉ rõ bằng chứng còn thiếu; không xác nhận mọi nhiệm vụ đã xong. Đây chưa phải baseline đo lường đầy đủ. Cần bổ sung các snapshot/audit bàn giao còn thiếu, thu mục tiêu do từng thành viên xác nhận, duyệt guideline/đề xuất thay đổi trước vòng 2 và hoàn tất kế hoạch QC trước khi khóa mục tiêu hoặc tuyên bố cải thiện theo rubric. Không tự tạo kết quả Gold, số liệu vòng 2, precision/recall hoặc điểm chất lượng cá nhân.
