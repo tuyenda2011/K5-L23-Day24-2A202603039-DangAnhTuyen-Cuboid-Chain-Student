@@ -10,16 +10,16 @@ Chỉ so sánh cùng định nghĩa, mẫu số và nguồn dữ liệu. Số cu
 
 ### Vòng 1 — bằng chứng hiện có
 
-- Pre-label `r0_L4.csv`: 151 cuboid trên sáu frame `s04f00`–`s04f05`.
-- Snapshot tác giả đã theo dõi `r1_L4_T.csv`: 138 cuboid. Lượt trước đã xóa 13 false positive có bằng chứng.
-- Đọc lại CVAT sau lượt xử lý tiếp theo: 137 cuboid. Đã xác nhận và xóa thêm s04f00 ID 14 (E6); tổng lịch sử xóa đã xác minh là 14. Không có cuboid thêm hoặc chỉnh hình học trong lượt xử lý gần nhất. Chi phí hiệu chỉnh lũy kế được ghi là 4,2 theo quy ước của hồ sơ trước.
-- s04f03 ID 95 và 96 đã được xem qua cam01/cam03/cam06 và LiDAR. Chưa đủ căn cứ xác định là một hay hai vật thể; giữ nguyên để phân xử.
-- Trong 138 đối tượng của ma trận coverage, 3 trường hợp ưu tiên đã được xem trực tiếp ở lượt gần nhất; 1 lỗi được xác nhận. Đây không phải kiểm tra toàn bộ. Ma trận cũ còn 28 `AMBIGUOUS` và 110 `NOT_REVIEWED`; sáu frame có lượt quét camera/LiDAR nhưng kết quả vẫn `PARTIAL_NOT_ADJUDICATED`. Occlusion chưa được xác minh toàn diện.
-- Rà soát offline L3 K1 đã xem 43 cuboid và chưa xác nhận lỗi; không xuất snapshot/audit K1 chính thức vì không có task/job và bàn giao đầu vào chính thức.
+- Prelabel `r0_L4.csv`: 151 cuboid trên sáu frame. Snapshot tác giả đã khóa `r1_L4_T.csv`: 138 cuboid. Lịch sử sửa trước đó ghi 14 false positive đã xóa; live CVAT readback ngày 10-12-2026 còn 137 cuboid sau khi xóa s04f00 ID 14.
+- Lượt tiếp tục đã xác minh Task 1 / Job 1 và sáu frame, tạo backup Task 1 trước rà soát, rồi xuất readback riêng 137 cuboid tại `ket-qua/snapshots/L4_T_continuation_checkpoint_20261210.csv` (SHA-256 `84A866F56F6E9302855BE769D24305A1A1099D7030C17D4189CF29204F5DBB32`). Không ghi đè snapshot r1 đã khóa.
+- Đã quét overview đa camera/BEV của sáu frame và đối chiếu lại ID với live. Checker mới tạo 158 cue rows trên 116 cuboid. Tập 117 cuboid có cue trong hồ sơ cũ còn 116 đối tượng hiện hành vì ID 14 đã bị xóa. Các cue được dùng để định hướng xem xét, không được tính thành lỗi xác nhận.
+- Coverage continuation có một dòng cho mỗi cuboid hiện hành, kèm nhãn CVAT, crop/overview camera, LiDAR top/side/front và chẩn đoán point support/ground/PCA. Đây là screening có ghi bằng chứng, chưa phải adjudication hoàn chỉnh; không có đối tượng nào được đánh dấu PASS. Không có chỉnh sửa mới đạt ngưỡng bằng chứng trong lượt này; annotation live không đổi.
+- s04f03 ID 95/96 vẫn mơ hồ: camera thấy vùng một xe tối sau lan can, LiDAR có 17/10 điểm và các return chồng lấn. Giữ nguyên hai hộp vì chưa đủ căn cứ xác định duplicate hoặc geometry đúng. Sáu frame được quét ở mức overview, nhưng 13 candidate model-only lịch sử chưa được xác nhận từng vị trí; missing-object/false-positive sweep, occlusion và adjudication đầy đủ class/center/yaw/dimensions/bottom vẫn còn mở.
+- Chi phí hiệu chỉnh lũy kế trong hồ sơ trước là 4,2; không đổi trong lượt tiếp tục này. Không có số đo vòng 2 hoặc chỉ số chất lượng mới để báo cáo. L4 chưa sẵn sàng khóa hoặc bàn giao.
 
 ### Vòng 2 và chỉ số cải thiện
 
-BLOCKED. Chưa có chuỗi snapshot vòng 1 đầy đủ cho L4, guideline v1 được duyệt, Change Request được duyệt, mục tiêu cải thiện đã xác nhận, hoặc đầu vào K2 L4 để bắt đầu vòng 2. Vì vậy không có giá trị vòng 2, không tính công thức mức đạt mục tiêu và không kết luận chất lượng tăng/giảm.
+Chưa bắt đầu. Chưa có đầu vào K2 L4 vòng 1, guideline v1/CR được duyệt, hoặc mục tiêu do Quang xác nhận. Vì vậy không tính mức đạt mục tiêu hay thay đổi chất lượng.
 
 ### Các phần việc phụ thuộc
 
