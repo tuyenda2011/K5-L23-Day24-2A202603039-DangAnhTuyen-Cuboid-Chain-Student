@@ -141,7 +141,7 @@ def cmd_push(args):
             shapes.append(models.LabeledShapeRequest(type="cuboid", frame=index[b["frame"]],
                                                      label_id=labels[b["cls"]], points=points))
         task.update_annotations(models.PatchedLabeledDataRequest(shapes=shapes))
-    print(f"Đã đẩy {len(shapes)} cuboid; bỏ qua {skipped} (frame hoặc lớp không có trong task)")
+    print(f"Pushed {len(shapes)} cuboids; skipped {skipped} (unknown frame or label)")
 
 
 def is_edited(iou, prelabel, final):
