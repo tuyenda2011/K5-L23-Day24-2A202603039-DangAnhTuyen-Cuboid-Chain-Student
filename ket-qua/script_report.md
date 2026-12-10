@@ -17,6 +17,17 @@
 
 Chưa có snapshot vòng 1/vòng 2, nhật ký audit và phiên chạy CVAT thực tế trong workspace, nên chưa thể ghi precision/recall hoặc kết quả cổng QC bằng số liệu thật. Không tự tạo số đo giả.
 
+### Đối chiếu đã chạy trên phần L3
+
+Trên snapshot tác giả vòng 1 `ket-qua/snapshots/r1_L3_T.csv`, script đã chạy thành công trên dữ liệu VF:
+
+- 43 cuboid được quét.
+- 18 cờ được tạo.
+- Cả 18 cờ đều mang mã `E3` theo `R_SIZE`.
+- Danh sách cờ đã lưu tại `ket-qua/flags_r1_L3_T.csv`.
+
+Kết quả này mới là số cờ script sinh ra, không phải recall/precision vì chưa có audit `r1` của người kiểm và chưa có snapshot `r1_L3_K1.csv`.
+
 Sau khi `Lâm` bàn giao hai snapshot và nhật ký:
 
 ```powershell
