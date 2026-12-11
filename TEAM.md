@@ -1,7 +1,7 @@
 # TEAM · Day 24
 
-- Mã nhóm:
-- Lớp:
+- Mã nhóm: DangAnhTuyen
+- Lớp: L23
 
 ## Thành viên và phạm vi
 

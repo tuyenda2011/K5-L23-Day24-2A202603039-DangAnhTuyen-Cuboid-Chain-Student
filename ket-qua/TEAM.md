@@ -2,8 +2,8 @@
 
 > Cập nhật phạm vi theo yêu cầu Đặng Anh Tuyền: không làm/nộp `present.pdf` trong gói đang hoàn thiện. Các họ tên và vai phân công bên dưới được giữ nguyên; nhật ký ngoại tuyến ghi rõ thao tác trợ lý, không thay thế xác nhận tham gia của thành viên.
 
-- Mã nhóm:
-- Lớp:
+- Mã nhóm: DangAnhTuyen
+- Lớp: L23
 
 ## Thành viên và phạm vi
 
