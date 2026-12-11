@@ -25,12 +25,54 @@ __pycache__/
 !/templates/audit_log_r2.csv
 !/templates/cr_form.csv
 
-# ket-qua/ is the submission folder: its tables, reports and slides are committed to the fork.
-# Raw VF data, camera images and BEV renders stay ignored by the rules above.
-!/ket-qua/**/*.csv
-!/ket-qua/**/*.xml
-!/ket-qua/**/*.json
-!/ket-qua/**/*.pdf
+# Only submission files and the evidence cited by those files belong on Git.
+# Keep scratch reports, intermediate snapshots and raw sensor data local.
+/Data-VF/
+/ket-qua/*
+!/ket-qua/TEAM.md
+!/ket-qua/session.md
+!/ket-qua/schedule.csv
+!/ket-qua/schedule_r2.csv
+!/ket-qua/guideline_v0.md
+!/ket-qua/guideline_v1.md
+!/ket-qua/audit_log_r1.csv
+!/ket-qua/audit_log_r2.csv
+!/ket-qua/checks.py
+!/ket-qua/script_report.md
+!/ket-qua/member_report_v0.md
+!/ket-qua/member_report_v1.md
+!/ket-qua/cr_form.csv
+!/ket-qua/qc5.csv
+!/ket-qua/qc5-frames.csv
+!/ket-qua/decision.md
+!/ket-qua/qc5.pdf
+!/ket-qua/gold_report.md
+
+# Evaluation outputs required alongside the reports (TEAM.md).
+!/ket-qua/flags_eval_r1.csv
+!/ket-qua/flags_eval_r2.csv
+!/ket-qua/script_eval_r1.json
+!/ket-qua/script_eval_r2.json
+!/ket-qua/audit_report_r[12].json
+
+# Evidence for version locking, actual edits, review gates and pending QC.
+!/ket-qua/final_manifest.csv
+!/ket-qua/snapshot_inventory.csv
+!/ket-qua/offline_round1_passes.csv
+!/ket-qua/offline_round2_passes.csv
+!/ket-qua/offline_edits_L1_K2.csv
+!/ket-qua/offline_edits_L2_K2.csv
+!/ket-qua/offline_edits_r2_T.csv
+!/ket-qua/qc_sample_diagnostics.csv
+!/ket-qua/qc_summary.json
+!/ket-qua/review_pending.csv
+
+# Exactly the seven standard snapshots for each of the four assigned parts.
+!/ket-qua/snapshots/
+/ket-qua/snapshots/*
+!/ket-qua/snapshots/r0_L[1-4].csv
+!/ket-qua/snapshots/r[12]_L[1-4]_T.csv
+!/ket-qua/snapshots/r[12]_L[1-4]_K[12].csv
 
 # Keep raw Gold out of the public submission, even if copied here by mistake.
 /ket-qua/**/[Gg]old/

@@ -1,2 +1,2 @@
 de_xuat_id,rule_id,clip_frame,quy_tac_hien_tai,de_nghi,bang_chung,trang_thai,nguoi_duyet
-CR-DUC-01,R-DIEM-01,s04f00–s04f05,"Chỉ giữ hộp có vật thật, dùng camera nếu LiDAR thưa.","Khi hộp nằm sát gốc LiDAR, đối chiếu camera trước và camera bên. Ghi E6 nếu xác nhận hộp bám vào xe thu dữ liệu.","6 ca trên 6 frame L4: #23 / #47 / #70 / #89 / #117 / #135. Xem audit_log_r1_duc.csv.",cho_duyet,
+CR-DUC-01,R-DIEM-01,s04f00–s04f05,"Chỉ giữ hộp có vật thật, dùng camera nếu LiDAR thưa.","Khi hộp nằm sát gốc LiDAR, đối chiếu camera trước và camera bên. Ghi E6 nếu xác nhận hộp bám vào xe thu dữ liệu.",6 ca trên 6 frame L4: #23 / #47 / #70 / #89 / #117 / #135. Xem audit_log_r1_duc.csv.,da_duyet,Đặng Anh Tuyền

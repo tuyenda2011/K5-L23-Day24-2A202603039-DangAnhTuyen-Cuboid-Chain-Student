@@ -1,9 +1,0 @@
-round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi,ghi_chu
-1,L4,s04f00,23,Car,T,K1,2,E6,chinh,co,PL,hộp bám vào xe gắn LiDAR ở cam08 và bao nắp ca-pô ở cam01. Đã áp dụng trên CSV K1.
-1,L4,s04f01,47,Car,T,K1,2,E6,chinh,co,PL,hộp trùm nắp ca-pô trong cam01 và vùng sát xe chủ trong cam07. Đã áp dụng trên CSV K1.
-1,L4,s04f01,38,Car,T,K1,2,E8,nhe,co,PL,cam07 cho thấy người đi bộ che một phần xe xám và snapshot có occluded=0. Đã áp dụng trên CSV K1.
-1,L4,s04f02,67,Car,T,K1,2,E6,chinh,co,PL,hộp nằm trên cụm biển chỉ hướng trong cam06. Đã áp dụng trên CSV K1.
-1,L4,s04f02,70,Car,T,K1,2,E6,chinh,co,PL,hộp trùm phần sát nắp ca-pô ở cam01/cam03 và cạnh xe chủ ở cam07. Đã áp dụng trên CSV K1.
-1,L4,s04f03,89,Car,T,K1,2,E6,chinh,co,PL,hộp trùm phần sát nắp ca-pô ở cam01/cam03 và cạnh xe chủ ở cam07. Đã áp dụng trên CSV K1.
-1,L4,s04f04,117,Car,T,K1,2,E6,chinh,co,PL,hộp bao xe chủ trong cam01/cam03 và chiếu lên cạnh xe ở cam05. Đã áp dụng trên CSV K1.
-1,L4,s04f05,135,Car,T,K1,2,E6,chinh,co,PL,hộp bao xe chủ trong cam01/cam03 và chiếu lên cạnh xe ở cam05. Đã áp dụng trên CSV K1.

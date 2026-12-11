@@ -1,5 +1,19 @@
 # Nộp bài · Day 24
 
+> Phạm vi hoàn thiện hồ sơ lần này theo yêu cầu Đặng Anh Tuyền: bỏ `present.pdf`. Kiểm bằng `python -m labkit --checkpoint submit --skip-presentation`. Các mục còn lại vẫn được kiểm; hồ sơ đủ tên tệp chưa đồng nghĩa QC được Release. Bảng yêu cầu lab gốc bên dưới được giữ để tra cứu.
+
+### Những tệp được giữ trên Git trong gói hiện tại
+
+Trong `ket-qua/`, `.gitignore` chỉ cho phép hồ sơ chính của bài, 28 snapshot chuẩn và các bằng chứng đi kèm:
+
+- Hồ sơ chính: TEAM, session, hai lịch, hai guideline, hai audit, checks.py, script_report, hai member_report, cr_form, qc5.csv, qc5-frames.csv, decision.md và gold_report.md. Có thể dùng qc5.pdf thay decision.md theo đề bài; gói hiện tại dùng decision.md.
+- Kết quả cần giữ kèm theo TEAM.md: flags_eval_r1/r2.csv, script_eval_r1/r2.json và audit_report nếu đã xuất.
+- Bằng chứng cho hồ sơ hiện có: final_manifest.csv và snapshot_inventory.csv ghi phiên bản; offline_round1_passes.csv, offline_round2_passes.csv và ba tệp offline_edits ghi lượt kiểm/sửa; qc_sample_diagnostics.csv, qc_summary.json và review_pending.csv phục vụ đối chiếu QC. Các tệp này được giữ vì báo cáo và quyết định đang dẫn tới chúng.
+
+Các bản `_partial`, cờ chạy riêng từng snapshot, checkpoint mang ngày, báo cáo bàn giao cũ và tệp kiểm tra phụ chỉ giữ local. Dữ liệu Data-VF, ảnh camera/BEV, Gold gốc, môi trường Python và thông tin đăng nhập cũng không đưa lên Git. Mã nguồn, kiểm thử và tài liệu hướng dẫn của repo vẫn được quản lý bình thường.
+
+`.gitignore` không tự bỏ theo dõi tệp đã commit; các tệp phụ đã theo dõi cần bỏ khỏi index bằng `git rm --cached` và vẫn giữ bản trên máy. Việc này không xóa chúng khỏi các commit cũ.
+
 ## Bài tự luyện cá nhân bằng ảnh
 
 Dùng [bài bằng ảnh thật](docs/lab/nhap-mon-day-24.html) và [phiếu cá nhân](ngay-24/phieu-ca-nhan.md). Nộp một phiếu có nhận xét về hai ảnh, quyết định cho ba lô và một điều bạn sửa hoặc còn phân vân sau khi tự đối chiếu. Có thể lưu PDF từ trang bài tập hoặc ghi trên giấy theo hướng dẫn của lớp. Bài này dùng để tự luyện. Nếu dùng thay phần chấm bài nhóm, coach sẽ thông báo cách tính điểm trước buổi.

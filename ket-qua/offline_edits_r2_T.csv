@@ -1,0 +1,2 @@
+lat,frame,box_id,field,before,after,phu_trach,evidence
+L2,s02f00,9419,occluded,0,1,Trần Thọ Lâm,cam05/cam09 cho thấy phần dưới xe bên kia dải phân cách bị cây bụi che; đặt occluded=1 theo R-CHE-01. Giữ hình học vì local-ground bị dải phân cách ảnh hưởng.

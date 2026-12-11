@@ -1,0 +1,92 @@
+{
+  "scope": "QC offline on frozen final snapshots; HOLD by user request",
+  "sample_seed": "deterministic risk/frame/class selection",
+  "population": 321,
+  "sampled": 60,
+  "pending_boxes": 50,
+  "confirmed_pass": 7,
+  "confirmed_fail": 3,
+  "planned_frames": 24,
+  "screened_frames": 24,
+  "pending_frame_scans": 24,
+  "coach_trap_frames_confirmed": false,
+  "by_part": [
+    {
+      "lat": "L1",
+      "population": 121,
+      "sampled": 15,
+      "far_sample": 6,
+      "classes": {
+        "Car": 13,
+        "Cyclist": 1,
+        "Pedestrian": 1
+      }
+    },
+    {
+      "lat": "L2",
+      "population": 27,
+      "sampled": 15,
+      "far_sample": 0,
+      "classes": {
+        "Bus": 2,
+        "Car": 13
+      }
+    },
+    {
+      "lat": "L3",
+      "population": 43,
+      "sampled": 15,
+      "far_sample": 0,
+      "classes": {
+        "Car": 15
+      }
+    },
+    {
+      "lat": "L4",
+      "population": 130,
+      "sampled": 15,
+      "far_sample": 6,
+      "classes": {
+        "Car": 13,
+        "Cyclist": 1,
+        "Pedestrian": 1
+      }
+    }
+  ],
+  "manifest_sha256": "3a4edbded61a29e8b0ef43b52535a78b4dd5d3034102e68b5276de36f2b25ff9",
+  "decision": "Hold",
+  "decision_basis": "User-requested management status; confirmed QC findings remain recorded and unresolved.",
+  "reviewed_box_panels": 60,
+  "severe_box_errors": 1,
+  "major_box_errors": 2,
+  "minor_box_errors": 0,
+  "major_error_fraction_of_selected_sample": 0.03333333333333333,
+  "major_error_fraction_of_adjudicated_sample": 0.2,
+  "major_error_rate_final": null,
+  "confirmed_e5": 1,
+  "severe_e5": 1,
+  "major_e5": 0,
+  "frames_with_confirmed_e5": 1,
+  "confirmed_e5_details": {
+    "finding_id": "QC-E5-L2-F04-001",
+    "frame": "s02f04",
+    "class": "Cyclist",
+    "distance_m": 24.10283901058314,
+    "foreground_points": 71,
+    "foreground_range_min_m": 23.576810836791992,
+    "foreground_range_max_m": 25.110794067382812,
+    "nearest_box_center_m": 11.076703918916154
+  },
+  "signed_by_user": false,
+  "decision_rule_verification": {
+    "source": "docs/qc5.html",
+    "sha256": "111dab71e1dd7175897ace340808f36af8b2db3a571c2b4f384e3a73660a4b4e",
+    "actual_function_result": [
+      "Rework",
+      "Đã xác minh lỗi nặng trong phạm vi."
+    ]
+  },
+  "decision_source": "Đặng Anh Tuyền yêu cầu giữ hồ sơ ở Hold để xử lý và kiểm lại.",
+  "rule_recommendation": "Rework",
+  "release_ready": false
+}

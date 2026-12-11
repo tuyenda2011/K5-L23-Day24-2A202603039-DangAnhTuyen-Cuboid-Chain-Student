@@ -52,7 +52,7 @@ def load_schedule(schedule):
     return {row["lat"]: row for row in rows}
 
 
-def check_submission(out_dir, checkpoint):
+def check_submission(out_dir, checkpoint, *, skip_presentation=False):
     problems = []
     file_names = []
     snapshots = []
@@ -73,6 +73,8 @@ def check_submission(out_dir, checkpoint):
             problems.append("thiếu decision.md hoặc qc5.pdf")
     if checkpoint == "submit":
         file_names.extend(FINAL)
+        if skip_presentation:
+            file_names.remove("present.pdf")
         tables.append(("cr_form.csv", "templates/cr_form.csv"))
 
     for name in file_names:
@@ -123,8 +125,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--checkpoint", choices=("round-1", "qc", "submit"), default="submit")
     parser.add_argument("--out-dir", type=Path, default=ROOT / "ket-qua")
+    parser.add_argument("--skip-presentation", action="store_true",
+                        help="Bỏ yêu cầu present.pdf theo phạm vi nộp đã được người dùng chốt")
     args = parser.parse_args()
-    problems = check_submission(args.out_dir, args.checkpoint)
+    problems = check_submission(args.out_dir, args.checkpoint,
+                                skip_presentation=args.skip_presentation)
     if problems:
         for issue in problems:
             print(f"✗ {issue}", file=sys.stderr)
